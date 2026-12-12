@@ -114,7 +114,6 @@ export const TIMELINE_OPTIONS = [
 ];
 
 export const CONTACT_CHECKLIST = [
-  'Free first call',
   'Scope and price in writing',
   'Reply within [24 hours]',
 ];

@@ -6,6 +6,8 @@ import {
   TIMELINE_OPTIONS,
 } from '../data/siteContent';
 
+const WHATSAPP_NUMBER = '917013928150';
+
 const INITIAL_VALUES = {
   name: '',
   email: '',
@@ -35,7 +37,6 @@ function validateField(field, value) {
 export function Contact({ selectedService }) {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
-  const [submittedMessage, setSubmittedMessage] = useState('');
 
   const nameRef = useRef(null);
   const emailRef = useRef(null);
@@ -53,9 +54,6 @@ export function Contact({ selectedService }) {
     if (errors[field]) {
       const nextErr = validateField(field, nextValue);
       setErrors((prev) => ({ ...prev, [field]: nextErr }));
-    }
-    if (submittedMessage) {
-      setSubmittedMessage('');
     }
   };
 
@@ -88,13 +86,20 @@ export function Contact({ selectedService }) {
     }
 
     setErrors({});
-    setSubmittedMessage(
-      `Thanks, ${values.name.trim()}. We’ve received your ${values.service.toLowerCase()} enquiry and will reply within 24 hours.`
+    const message = [
+      `Hello, my name is ${values.name.trim()}.`,
+      `Email: ${values.email.trim()}`,
+      values.phone.trim() && `Phone/WhatsApp: ${values.phone.trim()}`,
+      `Service: ${values.service}`,
+      `Timeline: ${values.timeline}`,
+      `Project details: ${values.details.trim()}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    window.location.assign(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
     );
-    setValues((prev) => ({
-      ...INITIAL_VALUES,
-      service: prev.service,
-    }));
   };
 
   return (
@@ -333,11 +338,6 @@ export function Contact({ selectedService }) {
               We’ll only use your details to reply to this enquiry.
             </p>
 
-            {submittedMessage && (
-              <div className="enquiry-form__status" role="status">
-                {submittedMessage}
-              </div>
-            )}
           </form>
         </div>
       </div>
