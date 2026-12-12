@@ -60,7 +60,7 @@ export const PROCESS_STAGES = [
     number: '01',
     title: 'Discover',
     description:
-      'A free call to understand your business, your audience and what you want the site to achieve.',
+      'A call to understand your business, your audience and what you want the site to achieve.',
   },
   {
     number: '02',
